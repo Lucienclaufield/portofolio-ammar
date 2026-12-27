@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 
 const CARD_REACTIONS = [
-  { sprite: '/mascot/expr-surprised.png', text: 'Eh, kaget!' },
-  { sprite: '/mascot/expr-happy.png', text: 'Hehe, hai!' },
-  { sprite: '/mascot/thumbs.png', text: 'Mantap!' },
-  { sprite: '/mascot/expr-cool.png', text: 'Keren kan?' },
-  { sprite: '/mascot/expr-angry.png', text: 'Jangan dicolek!' },
-  { sprite: '/mascot/jump.png', text: 'Yeay!' },
+  { sprite: './mascot/expr-surprised.png', text: 'Eh, kaget!' },
+  { sprite: './mascot/expr-happy.png', text: 'Hehe, hai!' },
+  { sprite: './mascot/thumbs.png', text: 'Mantap!' },
+  { sprite: './mascot/expr-cool.png', text: 'Keren kan?' },
+  { sprite: './mascot/expr-angry.png', text: 'Jangan dicolek!' },
+  { sprite: './mascot/jump.png', text: 'Yeay!' },
 ]
 
 export function CardMascot({
@@ -63,12 +63,12 @@ export function CardMascot({
 }
 
 const RUN_REACTIONS = [
-  { sprite: '/mascot/expr-surprised.png', text: 'Eh!? Ketangkep!' },
-  { sprite: '/mascot/expr-angry.png', text: 'Lagi ngebut nih!' },
-  { sprite: '/mascot/jump.png', text: 'Yuhuu! Makasih!' },
-  { sprite: '/mascot/thumbs.png', text: 'Semangat terus!' },
-  { sprite: '/mascot/expr-cool.png', text: 'Santai dulu bentar.' },
-  { sprite: '/mascot/expr-confused.png', text: 'Ada apa nih?' },
+  { sprite: './mascot/expr-surprised.png', text: 'Eh!? Ketangkep!' },
+  { sprite: './mascot/expr-angry.png', text: 'Lagi ngebut nih!' },
+  { sprite: './mascot/jump.png', text: 'Yuhuu! Makasih!' },
+  { sprite: './mascot/thumbs.png', text: 'Semangat terus!' },
+  { sprite: './mascot/expr-cool.png', text: 'Santai dulu bentar.' },
+  { sprite: './mascot/expr-confused.png', text: 'Ada apa nih?' },
 ]
 
 export function MascotRunner({ activeSection, fxEnabled, externalReaction }) {
@@ -153,8 +153,8 @@ export function MascotRunner({ activeSection, fxEnabled, externalReaction }) {
   const sprite = react
     ? react.sprite
     : !fxEnabled
-      ? '/mascot/expr-sleepy.png'
-      : '/mascot/run.png'
+      ? './mascot/expr-sleepy.png'
+      : './mascot/run.png'
 
   const labelBySection = {
     profil: 'RUNNING',
@@ -194,7 +194,7 @@ export function MascotRunner({ activeSection, fxEnabled, externalReaction }) {
             alt=""
             className={`runner-sprite ${react ? 'is-reacting' : !fxEnabled ? 'is-sleep' : 'is-stride'}`}
             style={{
-              transform: sprite === '/mascot/run.png' && facing === -1 ? 'scaleX(-1)' : undefined,
+              transform: sprite === './mascot/run.png' && facing === -1 ? 'scaleX(-1)' : undefined,
             }}
             draggable={false}
           />
