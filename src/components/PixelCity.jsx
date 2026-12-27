@@ -261,3 +261,279 @@ export function PixelCityBackdrop({ fxEnabled = true }) {
         <g fill="#101230">
           <rect x="0" y="64" width="32" height="46" />
           <rect x="36" y="46" width="28" height="64" />
+          <rect x="48" y="36" width="2" height="10" />
+          <rect x="70" y="58" width="24" height="52" />
+          <rect x="98" y="38" width="32" height="72" />
+          <rect x="113" y="24" width="2" height="14" />
+          <rect x="136" y="54" width="34" height="56" />
+          <rect x="176" y="42" width="26" height="68" />
+          <rect x="208" y="58" width="30" height="52" />
+          <rect x="244" y="34" width="34" height="76" />
+          <rect x="260" y="18" width="2" height="16" />
+          <rect x="284" y="50" width="28" height="60" />
+          <rect x="316" y="40" width="44" height="70" />
+        </g>
+
+        {/* Warm & neon windows */}
+        <g fill="#ffd166" opacity="0.82">
+          <rect x="8" y="70" width="3" height="3" />
+          <rect x="18" y="70" width="3" height="3" />
+          <rect x="42" y="54" width="3" height="3" />
+          <rect x="52" y="62" width="3" height="3" />
+          <rect x="104" y="46" width="3" height="3" />
+          <rect x="114" y="46" width="3" height="3" />
+          <rect x="122" y="54" width="3" height="3" />
+          <rect x="148" y="64" width="3" height="3" />
+          <rect x="182" y="50" width="3" height="3" />
+          <rect x="192" y="60" width="3" height="3" />
+          <rect x="252" y="42" width="3" height="3" />
+          <rect x="264" y="50" width="3" height="3" />
+          <rect x="292" y="58" width="3" height="3" />
+          <rect x="328" y="48" width="3" height="3" />
+          <rect x="340" y="58" width="3" height="3" />
+        </g>
+        <g fill="#00f5d4" opacity="0.78" className="window-flicker">
+          <rect x="18" y="78" width="3" height="3" />
+          <rect x="52" y="54" width="3" height="3" />
+          <rect x="78" y="66" width="3" height="3" />
+          <rect x="104" y="62" width="3" height="3" />
+          <rect x="158" y="64" width="3" height="3" />
+          <rect x="192" y="50" width="3" height="3" />
+          <rect x="218" y="66" width="3" height="3" />
+          <rect x="264" y="42" width="3" height="3" />
+          <rect x="334" y="66" width="3" height="3" />
+        </g>
+        <g fill="#ff4d94" opacity="0.9">
+          <rect x="102" y="40" width="24" height="2" />
+          <rect x="248" y="36" width="26" height="2" />
+        </g>
+        <g fill="#ff4d94" className="beacon-blink">
+          <rect x="48" y="34" width="2" height="2" />
+          <rect x="113" y="22" width="2" height="2" />
+          <rect x="260" y="16" width="2" height="2" />
+        </g>
+      </svg>
+
+      {/* Parallax Layer 3: Foreground dark silhouette anchoring bottom edge */}
+      <svg
+        className="skyline-layer skyline-front"
+        viewBox="0 0 360 80"
+        preserveAspectRatio="xMidYMax slice"
+        shapeRendering="crispEdges"
+      >
+        <g fill="#070817">
+          <rect x="0" y="42" width="38" height="38" />
+          <rect x="44" y="30" width="30" height="50" />
+          <rect x="86" y="48" width="28" height="32" />
+          <rect x="128" y="36" width="34" height="44" />
+          <rect x="180" y="50" width="32" height="30" />
+          <rect x="224" y="34" width="30" height="46" />
+          <rect x="268" y="44" width="38" height="36" />
+          <rect x="314" y="28" width="46" height="52" />
+        </g>
+        <g fill="#00f5d4" opacity="0.5">
+          <rect x="48" y="36" width="2" height="2" />
+          <rect x="134" y="42" width="2" height="2" />
+          <rect x="230" y="40" width="2" height="2" />
+          <rect x="322" y="36" width="2" height="2" />
+        </g>
+        <g fill="#ffd166" opacity="0.5">
+          <rect x="12" y="50" width="2" height="2" />
+          <rect x="58" y="42" width="2" height="2" />
+          <rect x="282" y="52" width="2" height="2" />
+          <rect x="336" y="44" width="2" height="2" />
+        </g>
+      </svg>
+
+      {/* Atmospheric bottom mist & cinema vignette */}
+      <div className="ground-mist" />
+      <div className="vignette" />
+    </div>
+  )
+}
+
+export function ProfileFrameBackground({ photoUrl, alt }) {
+  const frameRef = useRef(null)
+  const [moodIdx, setMoodIdx] = useState(0)
+  const mood = PORTRAIT_MOODS[moodIdx]
+
+  const cycleMood = () => {
+    if (photoUrl) return
+    setMoodIdx((prev) => (prev + 1) % PORTRAIT_MOODS.length)
+  }
+
+  const handleMove = (e) => {
+    const el = frameRef.current
+    if (!el) return
+    const rect = el.getBoundingClientRect()
+    const px = (e.clientX - rect.left) / rect.width
+    const py = (e.clientY - rect.top) / rect.height
+    const rx = (0.5 - py) * 9
+    const ry = (px - 0.5) * 9
+    el.style.setProperty('--rx', `${rx.toFixed(2)}deg`)
+    el.style.setProperty('--ry', `${ry.toFixed(2)}deg`)
+    el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`)
+    el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`)
+  }
+
+  const handleLeave = () => {
+    const el = frameRef.current
+    if (!el) return
+    el.style.setProperty('--rx', '0deg')
+    el.style.setProperty('--ry', '0deg')
+    el.style.setProperty('--mx', '50%')
+    el.style.setProperty('--my', '40%')
+  }
+
+  return (
+    <div
+      ref={frameRef}
+      className="portrait-stage"
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+    >
+      <div className="portrait-frame">
+        <div className="portrait-canvas">
+          {/* Dedicated cinematic Pixel Night City portrait background */}
+          <svg
+            className="portrait-bg-svg"
+            viewBox="0 0 120 144"
+            preserveAspectRatio="xMidYMax slice"
+            shapeRendering="crispEdges"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="portraitSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#08071f" />
+                <stop offset="48%" stopColor="#1e154e" />
+                <stop offset="78%" stopColor="#461f66" />
+                <stop offset="100%" stopColor="#181239" />
+              </linearGradient>
+              <radialGradient id="moonHalo" cx="72%" cy="22%" r="32%">
+                <stop offset="0%" stopColor="#ffe8a3" stopOpacity="0.48" />
+                <stop offset="100%" stopColor="#ffe8a3" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+
+            <rect width="120" height="144" fill="url(#portraitSky)" />
+            <rect width="120" height="144" fill="url(#moonHalo)" />
+
+            {/* Stars */}
+            <g fill="#f4f3ff">
+              <rect x="10" y="12" width="2" height="2" />
+              <rect x="26" y="22" width="1.5" height="1.5" opacity="0.7" />
+              <rect x="44" y="10" width="2" height="2" fill="#00f5d4" />
+              <rect x="62" y="26" width="1.5" height="1.5" opacity="0.6" />
+              <rect x="102" y="14" width="2" height="2" />
+              <rect x="110" y="34" width="1.5" height="1.5" opacity="0.8" />
+              <rect x="16" y="38" width="1.5" height="1.5" opacity="0.6" />
+            </g>
+
+            {/* Pixel Moon */}
+            <rect x="76" y="18" width="18" height="18" fill="#fff2b2" />
+            <rect x="73" y="21" width="24" height="12" fill="#fff2b2" />
+            <rect x="79" y="22" width="4" height="3" fill="#ffd166" />
+            <rect x="86" y="28" width="4" height="3" fill="#ffd166" />
+
+            {/* Drifting Pixel Clouds */}
+            <g className="portrait-clouds" fill="#2f2162" opacity="0.72">
+              <rect x="8" y="42" width="28" height="4" />
+              <rect x="14" y="38" width="16" height="4" />
+              <rect x="66" y="50" width="32" height="4" />
+              <rect x="74" y="46" width="16" height="4" />
+            </g>
+
+            {/* Far Skyline */}
+            <g fill="#19133d">
+              <rect x="0" y="72" width="18" height="54" />
+              <rect x="16" y="56" width="16" height="70" />
+              <rect x="32" y="78" width="18" height="48" />
+              <rect x="50" y="48" width="20" height="78" />
+              <rect x="59" y="36" width="2" height="12" />
+              <rect x="70" y="68" width="18" height="58" />
+              <rect x="88" y="58" width="18" height="68" />
+              <rect x="106" y="74" width="14" height="52" />
+            </g>
+
+            {/* Near Skyline */}
+            <g fill="#0b0d24">
+              <rect x="0" y="90" width="24" height="36" />
+              <rect x="24" y="76" width="20" height="50" />
+              <rect x="44" y="92" width="18" height="34" />
+              <rect x="62" y="72" width="24" height="54" />
+              <rect x="86" y="88" width="18" height="38" />
+              <rect x="104" y="78" width="16" height="48" />
+            </g>
+
+            {/* Neon Signs & Windows */}
+            <rect x="64" y="74" width="20" height="2" fill="#ff4d94" />
+            <rect x="26" y="78" width="14" height="2" fill="#00f5d4" />
+            <g fill="#ffd166">
+              <rect x="4" y="96" width="3" height="3" />
+              <rect x="12" y="96" width="3" height="3" />
+              <rect x="28" y="84" width="3" height="3" />
+              <rect x="36" y="92" width="3" height="3" />
+              <rect x="66" y="82" width="3" height="3" />
+              <rect x="74" y="82" width="3" height="3" />
+              <rect x="74" y="90" width="3" height="3" />
+              <rect x="90" y="94" width="3" height="3" />
+              <rect x="108" y="86" width="3" height="3" />
+            </g>
+            <g fill="#00f5d4" className="window-flicker">
+              <rect x="12" y="104" width="3" height="3" />
+              <rect x="36" y="84" width="3" height="3" />
+              <rect x="66" y="90" width="3" height="3" />
+              <rect x="108" y="94" width="3" height="3" />
+            </g>
+            <rect x="59" y="34" width="2" height="2" fill="#ff4d94" className="beacon-blink" />
+
+            {/* Neon Water / Horizon Reflection Strip */}
+            <rect x="0" y="124" width="120" height="20" fill="#090b1d" />
+            <rect x="0" y="124" width="120" height="2" fill="#00f5d4" opacity="0.65" />
+            <g className="water-shimmer">
+              <rect x="26" y="129" width="14" height="2" fill="#00f5d4" opacity="0.35" />
+              <rect x="64" y="131" width="18" height="2" fill="#ff4d94" opacity="0.32" />
+              <rect x="76" y="136" width="14" height="2" fill="#ffd166" opacity="0.35" />
+              <rect x="10" y="135" width="12" height="2" fill="#ffd166" opacity="0.25" />
+              <rect x="92" y="138" width="16" height="2" fill="#00f5d4" opacity="0.28" />
+            </g>
+          </svg>
+
+          {photoUrl ? (
+            <img className="portrait-img" src={photoUrl} alt={alt} />
+          ) : (
+            <button
+              type="button"
+              className="portrait-mascot-btn"
+              onClick={cycleMood}
+              aria-label={`Ganti ekspresi karakter (${mood.label})`}
+              title="Klik untuk ganti pose karakter!"
+            >
+              <span className="hud-corner tl" aria-hidden="true" />
+              <span className="hud-corner tr" aria-hidden="true" />
+              <span className="hud-corner bl" aria-hidden="true" />
+              <span className="hud-corner br" aria-hidden="true" />
+              <span className="portrait-ground-glow" aria-hidden="true" />
+              <img
+                key={mood.sprite}
+                src={mood.sprite}
+                alt={`Karakter Ammar mode ${mood.label}`}
+                className={`portrait-mascot-img ${mood.id === 'HYPE_MODE' ? 'is-hop' : ''}`}
+              />
+              <span className="portrait-hint pixel-badge badge-cyan">
+                {mood.label} · klik ↻
+              </span>
+            </button>
+          )}
+
+          <div className="portrait-sheen" aria-hidden="true" />
+        </div>
+
+        <div className="portrait-caption">
+          <span>CAM_01 // {photoUrl ? 'PHOTO_LIVE' : mood.id}</span>
+          <span className="status-dot-text">● LIVE</span>
+        </div>
+      </div>
+    </div>
+  )
+}
