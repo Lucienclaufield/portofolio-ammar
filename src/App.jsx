@@ -110,7 +110,7 @@ export default function App() {
     try {
       await navigator.clipboard.writeText(value)
       setToast(`${label} disalin ke clipboard`)
-      triggerReaction('/mascot/thumbs.png', 'COPIED!', `${label} tersalin! Ditunggu kabarnya!`)
+      triggerReaction('./mascot/thumbs.png', 'COPIED!', `${label} tersalin! Ditunggu kabarnya!`)
     } catch {
       setToast(`Gagal menyalin ${label.toLowerCase()}`)
     }
@@ -155,9 +155,9 @@ export default function App() {
                 const next = !fxEnabled
                 setFxEnabled(next)
                 if (next) {
-                  triggerReaction('/mascot/umbrella.png', 'RAIN_ON', 'Hujan neon aktif — pakai payung!')
+                  triggerReaction('./mascot/umbrella.png', 'RAIN_ON', 'Hujan neon aktif — pakai payung!')
                 } else {
-                  triggerReaction('/mascot/music.png', 'CALM_MODE', 'Mode tenang aktif ♪')
+                  triggerReaction('./mascot/music.png', 'CALM_MODE', 'Mode tenang aktif ♪')
                 }
               }}
             >
@@ -243,7 +243,7 @@ export default function App() {
                 className="card-slot reveal"
               >
                 <CardMascot
-                  sprite={edu.status === 'active' ? '/mascot/laptop.png' : '/mascot/expr-happy.png'}
+                  sprite={edu.status === 'active' ? './mascot/laptop.png' : './mascot/expr-happy.png'}
                   label={edu.school}
                   tip={edu.status === 'active' ? 'Lagi kuliah Sistem Informasi!' : 'Lulusan Manajemen Perkantoran · 85,70'}
                   side={idx === 0 ? 'right' : 'right'}
@@ -291,7 +291,7 @@ export default function App() {
 
             <div className="card-slot cert-banner-slot reveal" style={{ '--d': '0.18s' }}>
               <CardMascot
-                sprite="/mascot/expr-cool.png"
+                sprite="./mascot/expr-cool.png"
                 label="Sertifikasi Maybank"
                 tip="Certified IT Operational!"
                 side="right"
@@ -342,12 +342,12 @@ export default function App() {
             {visibleExperiences.map((exp, idx) => {
               const isOpen = expandedId === exp.id
               const expMascots = {
-                'maybank-2': { sprite: '/mascot/holo.png', tip: 'IT Ops periode 2!', variant: 'sit' },
-                'maybank-1': { sprite: '/mascot/think.png', tip: 'IT Ops periode 1!', variant: 'stand' },
-                'duta-lingkungan': { sprite: '/mascot/crossed.png', tip: 'Aman terkendali!', variant: 'stand' },
+                'maybank-2': { sprite: './mascot/holo.png', tip: 'IT Ops periode 2!', variant: 'sit' },
+                'maybank-1': { sprite: './mascot/think.png', tip: 'IT Ops periode 1!', variant: 'stand' },
+                'duta-lingkungan': { sprite: './mascot/crossed.png', tip: 'Aman terkendali!', variant: 'stand' },
               }
               const mascot = expMascots[exp.id] || {
-                sprite: '/mascot/expr-happy.png',
+                sprite: './mascot/expr-happy.png',
                 tip: 'Klik untuk lihat reaksi!',
                 variant: 'head',
               }
@@ -429,12 +429,12 @@ export default function App() {
           <div className="three-col">
             {SKILL_GROUPS.map((group, idx) => {
               const skillMascots = {
-                it: { sprite: '/mascot/point.png', tip: 'Hardware & Jaringan!', variant: 'stand' },
-                office: { sprite: '/mascot/sit-chill.png', tip: 'Administrasi rapi & teliti!', variant: 'sit' },
-                lang: { sprite: '/mascot/expr-surprised.png', tip: 'Bahasa Indonesia Native!', variant: 'head' },
+                it: { sprite: './mascot/point.png', tip: 'Hardware & Jaringan!', variant: 'stand' },
+                office: { sprite: './mascot/sit-chill.png', tip: 'Administrasi rapi & teliti!', variant: 'sit' },
+                lang: { sprite: './mascot/expr-surprised.png', tip: 'Bahasa Indonesia Native!', variant: 'head' },
               }
               const mascot = skillMascots[group.id] || {
-                sprite: '/mascot/expr-happy.png',
+                sprite: './mascot/expr-happy.png',
                 tip: 'Skill aktif!',
                 variant: 'head',
               }
@@ -474,7 +474,7 @@ export default function App() {
         <section id="kontak" className="section">
           <div className="card-slot reveal">
             <CardMascot
-              sprite="/mascot/peek.png"
+              sprite="./mascot/peek.png"
               label="Kontak"
               tip="Klik aku atau hubungi Ammar!"
               side="right"
